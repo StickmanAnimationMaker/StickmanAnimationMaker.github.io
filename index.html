@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAM – Stickman Animation Maker | Free stick figure animation for Windows</title>
-<meta name="description" content="SAM is free, open-source stick figure animation software for Windows. Draw and rig stickmen, pose them frame by frame, import Pivot and Stick Nodes figures, and export MP4 video.">
+<title>SAM – Stickman Animation Maker | Free stick figure animation for Windows and Linux</title>
+<meta name="description" content="SAM is free stick figure animation software for Windows and Linux. Draw and rig stickmen, pose them frame by frame, import Pivot and Stick Nodes figures, and export video.">
 <link rel="canonical" href="https://stickmananimationmaker.github.io/">
 <link rel="icon" type="image/png" href="sam-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SAM – Stickman Animation Maker">
-<meta property="og:description" content="Free stick figure animation software for Windows. Draw, rig, animate, export.">
+<meta property="og:description" content="Free stick figure animation software for Windows and Linux. Draw, rig, animate, export.">
 <meta property="og:url" content="https://stickmananimationmaker.github.io/">
 <meta property="og:image" content="https://stickmananimationmaker.github.io/sam-icon.png">
 <meta name="twitter:card" content="summary">
@@ -18,9 +18,9 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SAM - Stickman Animation Maker",
-  "description": "Free, open-source frame-by-frame stick figure animation software for Windows.",
+  "description": "Free frame-by-frame stick figure animation software for Windows and Linux.",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Windows 10, Windows 11",
+  "operatingSystem": "Windows 10, Windows 11, Linux",
   "downloadUrl": "https://github.com/MvRicciutelli/SAM-Stickman-Animation-Maker/releases/latest",
   "image": "https://stickmananimationmaker.github.io/sam-icon.png",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -86,6 +86,8 @@
   .download:hover, .download:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 24px -6px var(--glow); }
   .download:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
   .download svg { width: 22px; height: 22px; flex: none; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .download.alt { background: var(--card); color: var(--ink); border: 2px solid var(--accent); }
   .meta { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
 
   h2 { font-size: 1.6rem; margin: 0 0 20px; letter-spacing: -0.01em; }
@@ -96,6 +98,7 @@
   .feature h3 { margin: 0 0 6px; font-size: 1.05rem; }
   .feature p { margin: 0; color: var(--muted); font-size: .95rem; }
 
+  section > h3 { margin: 20px 0 8px; font-size: 1.15rem; }
   ol.steps { margin: 0; padding-left: 1.3em; max-width: 68ch; }
   ol.steps li { margin-bottom: 8px; }
   ol.steps li::marker { color: var(--accent); font-weight: 700; }
@@ -118,13 +121,19 @@
   <header class="hero">
     <div>
       <h1>SAM <span>Stickman</span> Animation Maker</h1>
-      <p class="lead">Free stick figure animation for Windows. Draw and rig a figure, pose it frame by frame, then export a video.</p>
-      <!-- ponytail: href downloads the latest installer directly (fixed asset name SAM-Setup.exe); the script below adds version and size from the GitHub API -->
-      <a id="download" class="download" href="https://github.com/MvRicciutelli/SAM-Stickman-Animation-Maker/releases/latest/download/SAM-Setup.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-        Download for Windows
-      </a>
-      <p class="meta" id="download-meta">Free and open source · Windows 10 and 11 (64-bit)</p>
+      <p class="lead">Free stick figure animation for Windows and Linux. Draw and rig a figure, pose it frame by frame, then export a video.</p>
+      <!-- ponytail: hrefs download the latest assets directly (fixed names SAM-Setup.exe and SAM-x86_64.AppImage); the script below adds the version from the GitHub API -->
+      <div class="buttons">
+        <a id="download" class="download" href="https://github.com/MvRicciutelli/SAM-Stickman-Animation-Maker/releases/latest/download/SAM-Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          Download for Windows
+        </a>
+        <a id="download-linux" class="download alt" href="https://github.com/MvRicciutelli/SAM-Stickman-Animation-Maker/releases/latest/download/SAM-x86_64.AppImage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          Download for Linux
+        </a>
+      </div>
+      <p class="meta" id="download-meta">Free to use · Windows 10 and 11 (64-bit) · Linux (64-bit, AppImage)</p>
     </div>
     <img src="sam-icon.png" width="1000" height="1000" alt="SAM logo: a puppeteer's hands working a stick figure on strings">
   </header>
@@ -137,16 +146,23 @@
       <div class="feature"><h3>Animate</h3><p>Pose frame by frame with onion skins, and let SAM generate the inbetween frames for you.</p></div>
       <div class="feature"><h3>Brushes and patterns</h3><p>Use Photoshop <code>.abr</code> brushes and <code>.pat</code> patterns, import Krita brushes, or make your own.</p></div>
       <div class="feature"><h3>Bring your figures</h3><p>Import and export Pivot Animator <code>.stk</code> and Stick Nodes <code>.nodes</code> figures. Keep favourites in libraries.</p></div>
-      <div class="feature"><h3>Export</h3><p>MP4, AVI or a PNG sequence out of the box. Add your own FFmpeg for animated GIF and WMV.</p></div>
+      <div class="feature"><h3>Export</h3><p>AVI or a PNG sequence out of the box, plus MP4 on Windows. Add FFmpeg for animated GIF and WMV.</p></div>
     </div>
   </section>
 
   <section aria-labelledby="install">
     <h2 id="install">How to install</h2>
+    <h3>Windows</h3>
     <ol class="steps">
       <li>Click <strong>Download for Windows</strong> and open the installer. You don't need administrator rights.</li>
       <li>If Windows shows <strong>"Windows protected your PC"</strong>, click <strong>More info</strong> → <strong>Run anyway</strong>. Windows shows this for any app without a paid code-signing certificate.</li>
       <li>Follow the installer, then start SAM from the Start menu. It tells you when a new version is out.</li>
+    </ol>
+    <h3>Linux</h3>
+    <ol class="steps">
+      <li>Click <strong>Download for Linux</strong>. Your browser saves <code>SAM-x86_64.AppImage</code>.</li>
+      <li>Make it executable: <code>chmod +x SAM-x86_64.AppImage</code>, then run it: <code>./SAM-x86_64.AppImage</code>.</li>
+      <li>It needs FUSE (package <code>fuse3</code> or <code>fuse</code>). Without it, run <code>./SAM-x86_64.AppImage --appimage-extract-and-run</code>. Any 64-bit distribution as recent as Ubuntu 22.04 works.</li>
     </ol>
   </section>
 </main>
@@ -164,10 +180,11 @@
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(rel => {
       const exe = rel.assets.find(a => /\.exe$/i.test(a.name));
-      if (!exe) return;
-      document.getElementById('download').href = exe.browser_download_url;
+      const img = rel.assets.find(a => /\.AppImage$/i.test(a.name));
+      if (exe) document.getElementById('download').href = exe.browser_download_url;
+      if (img) document.getElementById('download-linux').href = img.browser_download_url;
       document.getElementById('download-meta').textContent =
-        `Version ${rel.tag_name.replace(/^v/, '')} · ${Math.round(exe.size / 1048576)} MB · Free and open source · Windows 10 and 11 (64-bit)`;
+        `Version ${rel.tag_name.replace(/^v/, '')} · Free to use · Windows 10 and 11 (64-bit) · Linux (64-bit, AppImage)`;
     })
     .catch(() => {}); // the releases page link still works
 </script>
