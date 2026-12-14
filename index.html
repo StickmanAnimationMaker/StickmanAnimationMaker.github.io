@@ -103,6 +103,23 @@
   ol.steps li { margin-bottom: 8px; }
   ol.steps li::marker { color: var(--accent); font-weight: 700; }
 
+  .carousel { position: relative; }
+  .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: 12px; }
+  .slides::-webkit-scrollbar { display: none; }
+  .slides:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+  .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+  .slide img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  .slide figcaption { margin-top: 10px; color: var(--muted); font-size: .95rem; text-align: center; }
+  .slide figcaption strong { color: var(--ink); }
+  .nav { position: absolute; top: calc(50% - 40px); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .nav:hover, .nav:focus-visible { background: var(--accent); }
+  .nav.prev { left: 10px; } .nav.next { right: 10px; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; }
+  .dots button[aria-current="true"] { background: var(--accent); }
+  .repo { text-align: center; margin: 20px 0 0; }
+  .repo a { font-weight: 700; color: var(--accent); }
+
   footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
   footer a { color: var(--ink); }
 
@@ -137,6 +154,24 @@
     </div>
     <img src="sam-icon.png" width="1000" height="1000" alt="SAM logo: a puppeteer's hands working a stick figure on strings">
   </header>
+
+  <section aria-labelledby="tour">
+    <h2 id="tour">See it in action</h2>
+    <div class="carousel" aria-roledescription="carousel" aria-label="SAM screenshots">
+      <div class="slides" id="slides" tabindex="0">
+      <figure class="slide"><img src="screenshots/animate.jpg" width="1280" height="909" alt="A stick figure walking across the canvas, with faded onion skins of the previous frames and six frames in the frame list"><figcaption><strong>Animate.</strong> Pose frame by frame, let SAM generate the inbetweens, and check the motion with onion skins.</figcaption></figure>
+      <figure class="slide"><img src="screenshots/import.jpg" width="1280" height="909" loading="lazy" alt="A Stick Nodes figure imported into SAM, with its joints shown as handles"><figcaption><strong>Bring your figures.</strong> Stick Nodes and Pivot Animator figures open as fully rigged SAM figures.</figcaption></figure>
+      <figure class="slide"><img src="screenshots/freehand.jpg" width="1280" height="909" loading="lazy" alt="Two hand-painted stick figures on the canvas"><figcaption><strong>Freehand painting.</strong> Paint figures by hand with brushes, layers and masks, then animate them like any other stick.</figcaption></figure>
+      <figure class="slide"><img src="screenshots/styles.jpg" width="1280" height="909" loading="lazy" alt="The gradient editor next to a figure painted with a red-to-yellow gradient"><figcaption><strong>Fills and gradients.</strong> Fill and stroke sticks with colours, gradients, patterns or images.</figcaption></figure>
+      <figure class="slide"><img src="screenshots/effects.jpg" width="1280" height="909" loading="lazy" alt="The layer options dialog next to a figure with a cyan glow and a drop shadow"><figcaption><strong>Layer effects.</strong> Give a layer a shadow, glow, outline, colour, blur or pixel look.</figcaption></figure>
+      <figure class="slide"><img src="screenshots/export.jpg" width="1280" height="909" loading="lazy" alt="The AVI export dialog with frames per second, quality, size and frame range"><figcaption><strong>Export.</strong> Save an AVI video or a PNG sequence, plus MP4 on Windows and more formats with FFmpeg.</figcaption></figure>
+      </div>
+      <button class="nav prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+      <button class="nav next" type="button" aria-label="Next screenshot">&#8250;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <p class="repo"><a href="https://github.com/MvRicciutelli/SAM-Stickman-Animation-Maker">See the project on GitHub &rarr;</a></p>
+  </section>
 
   <section aria-labelledby="features">
     <h2 id="features">What you can do</h2>
@@ -175,6 +210,32 @@
   </div>
 </footer>
 
+<script>
+  // ponytail: native scroll-snap does the sliding; this only wires the arrows and dots. No autoplay on purpose.
+  (() => {
+    const track = document.getElementById('slides');
+    const slides = [...track.children];
+    const dots = document.getElementById('dots');
+    const go = i => track.scrollTo({ left: slides[(i + slides.length) % slides.length].offsetLeft - track.offsetLeft });
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    slides.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Screenshot ${i + 1} of ${slides.length}`);
+      b.onclick = () => go(i);
+      dots.append(b);
+    });
+    const mark = () => [...dots.children].forEach((b, i) => b.setAttribute('aria-current', i === current()));
+    track.addEventListener('scroll', mark, { passive: true });
+    document.querySelector('.nav.prev').onclick = () => go(current() - 1);
+    document.querySelector('.nav.next').onclick = () => go(current() + 1);
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    });
+    mark();
+  })();
+</script>
 <script>
   fetch('https://api.github.com/repos/MvRicciutelli/SAM-Stickman-Animation-Maker/releases/latest')
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
